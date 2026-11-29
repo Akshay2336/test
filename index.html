@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f7f2">
+    <meta name="description" content="A little corner of the web for building, learning, and creating.">
+    <title>Hello from this side — Dev Studio</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #20231f;
+            --muted: #6e746c;
+            --paper: #f7f7f2;
+            --green: #c9f269;
+            --line: #e6e8df;
+            --serif: Georgia, "Times New Roman", serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page-shell {
+            width: min(1120px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .site-header {
+            display: flex;
+            min-height: 82px;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            font-size: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .nav-links a,
+        .text-link {
+            transition: color 160ms ease;
+        }
+
+        .nav-links a:hover,
+        .text-link:hover {
+            color: #63891a;
+        }
+
+        .nav-links .nav-cta {
+            padding: 11px 16px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--ink);
+        }
+
+        .hero {
+            display: grid;
+            min-height: 590px;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 48px;
+            padding: 82px 0 94px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 25px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #8dbd2b;
+            box-shadow: 0 0 0 4px #e8f4ce;
+        }
+
+        h1 {
+            max-width: 650px;
+            margin: 0;
+            font-family: var(--serif);
+            font-size: clamp(54px, 7.2vw, 88px);
+            font-weight: 400;
+            letter-spacing: -0.075em;
+            line-height: 0.99;
+        }
+
+        h1 span {
+            color: #789d2a;
+            font-style: italic;
+        }
+
+        .hero-copy {
+            max-width: 420px;
+            margin: 25px 0 0;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 22px;
+            margin-top: 32px;
+        }
+
+        .button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--ink);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform 160ms ease, background 160ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            background: #3b4630;
+        }
+
+        .text-link {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .hero-art {
+            position: relative;
+            display: grid;
+            min-height: 365px;
+            overflow: hidden;
+            place-items: center;
+            border: 1px solid #e8eadf;
+            border-radius: 48% 48% 24px 24px;
+            background:
+                radial-gradient(ellipse at 50% 110%, #d8e6bf 0, transparent 56%),
+                linear-gradient(145deg, #edeee5, #e5ebd9);
+        }
+
+        .sun {
+            position: absolute;
+            top: 52px;
+            right: 58px;
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 13px rgb(201 242 105 / 18%);
+        }
+
+        .orbit {
+            position: absolute;
+            width: 235px;
+            height: 235px;
+            border: 1px solid rgb(78 100 48 / 20%);
+            border-radius: 50%;
+        }
+
+        .orbit::before,
+        .orbit::after {
+            position: absolute;
+            content: "";
+            border: 1px solid rgb(78 100 48 / 16%);
+            border-radius: 50%;
+        }
+
+        .orbit::before {
+            inset: 20px -20px;
+            transform: rotate(38deg);
+        }
+
+        .orbit::after {
+            inset: -20px 20px;
+            transform: rotate(-38deg);
+        }
+
+        .art-card {
+            position: relative;
+            z-index: 1;
+            width: min(250px, 70%);
+            padding: 24px;
+            border: 1px solid rgb(255 255 255 / 75%);
+            border-radius: 18px;
+            background: rgb(255 255 255 / 76%);
+            box-shadow: 0 18px 55px rgb(57 67 43 / 10%);
+            backdrop-filter: blur(12px);
+            transform: rotate(-5deg);
+        }
+
+        .art-card-label {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .art-card h2 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: 31px;
+            font-weight: 400;
+            letter-spacing: -0.05em;
+            line-height: 1.08;
+        }
+
+        .card-spark {
+            display: inline-grid;
+            width: 34px;
+            height: 34px;
+            margin-top: 20px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--green);
+            font-size: 17px;
+        }
+
+        .intro-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 24px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .intro-strip p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .intro-strip strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .section {
+            padding: 92px 0 100px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 34px;
+        }
+
+        .section-heading .eyebrow {
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: clamp(36px, 5vw, 54px);
+            font-weight: 400;
+            letter-spacing: -0.06em;
+        }
+
+        .section-heading > p {
+            max-width: 310px;
+            margin: 0 0 4px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .focus-card {
+            min-height: 205px;
+            padding: 25px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: #fbfbf8;
+            transition: transform 180ms ease, border-color 180ms ease;
+        }
+
+        .focus-card:hover {
+            transform: translateY(-4px);
+            border-color: #c7d4ae;
+        }
+
+        .focus-number {
+            color: #82945d;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .focus-card h3 {
+            margin: 36px 0 9px;
+            font-family: var(--serif);
+            font-size: 25px;
+            font-weight: 400;
+            letter-spacing: -0.04em;
+        }
+
+        .focus-card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .history-item {
+            position: relative;
+            min-height: 180px;
+            padding: 30px 18px 20px 0;
+            border-right: 1px solid var(--line);
+        }
+
+        .history-item:last-child {
+            border-right: 0;
+        }
+
+        .history-item::before {
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 9px;
+            height: 9px;
+            border: 3px solid var(--paper);
+            border-radius: 50%;
+            background: #8dbd2b;
+            content: "";
+        }
+
+        .history-version {
+            color: #82945d;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        .history-item h3 {
+            margin: 17px 12px 8px 0;
+            font-family: var(--serif);
+            font-size: 21px;
+            font-weight: 400;
+            letter-spacing: -0.04em;
+            line-height: 1.15;
+        }
+
+        .history-item p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .contact {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 72px;
+            padding: 34px 38px;
+            border-radius: 20px;
+            background: var(--green);
+        }
+
+        .contact .eyebrow {
+            margin-bottom: 9px;
+            color: #53652c;
+        }
+
+        .contact h2 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: 400;
+            letter-spacing: -0.06em;
+        }
+
+        .contact .button {
+            flex-shrink: 0;
+            background: var(--ink);
+        }
+
+        .site-footer {
+            display: flex;
+            min-height: 74px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .site-footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 760px) {
+            .page-shell {
+                width: min(100% - 36px, 560px);
+            }
+
+            .site-header {
+                min-height: 70px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                grid-template-columns: 1fr;
+                gap: 46px;
+                padding: 72px 0 58px;
+            }
+
+            .hero-art {
+                min-height: 320px;
+            }
+
+            .sun {
+                right: 18%;
+            }
+
+            .intro-strip {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .focus-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .focus-card {
+                min-height: 170px;
+            }
+
+            .focus-card h3 {
+                margin-top: 24px;
+            }
+
+            .history-grid {
+                grid-template-columns: 1fr;
+                border-top: 0;
+            }
+
+            .history-item {
+                min-height: 0;
+                padding: 22px 0 22px 24px;
+                border-right: 0;
+                border-top: 1px solid var(--line);
+            }
+
+            .history-item::before {
+                top: 28px;
+                left: -5px;
+            }
+
+            .contact {
+                align-items: flex-start;
+                flex-direction: column;
+                margin-bottom: 48px;
+                padding: 28px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="#home" aria-label="Dev Studio home">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                <span>develop studio</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#about">About</a>
+                <a href="#focus">What I do</a>
+                <a href="#history">History</a>
+                <a class="nav-cta" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" id="home">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A little corner of the internet</p>
+                    <h1>Hello from <span>this side.</span></h1>
+                    <p class="hero-copy">
+                        My first version from dev — a place to share what I’m building,
+                        what I’m learning, and the ideas I can’t wait to bring to life.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button" href="#focus">Explore the page <span aria-hidden="true">↓</span></a>
+                        <a class="text-link" href="#about">A little about me <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                <div class="hero-art" aria-label="Abstract illustration of a creative workspace">
+                    <span class="sun" aria-hidden="true"></span>
+                    <span class="orbit" aria-hidden="true"></span>
+                    <div class="art-card">
+                        <p class="art-card-label">Currently in progress</p>
+                        <h2>Small ideas.<br>Made real.</h2>
+                        <span class="card-spark" aria-hidden="true">✳</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-strip" id="about" aria-label="About this page">
+                <p><strong>Curious by nature.</strong> Building one thing at a time.</p>
+                <p>Designing · Learning · Creating</p>
+            </section>
+
+            <section class="section" id="focus">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">The things I enjoy</p>
+                        <h2>A few things in motion.</h2>
+                    </div>
+                    <p>Every good project starts with a little curiosity and the courage to give it a first try.</p>
+                </div>
+                <div class="focus-grid">
+                    <article class="focus-card">
+                        <span class="focus-number">01 / BUILD</span>
+                        <h3>Make it useful.</h3>
+                        <p>Turning a simple idea into something clear, thoughtful, and easy to use.</p>
+                    </article>
+                    <article class="focus-card">
+                        <span class="focus-number">02 / LEARN</span>
+                        <h3>Stay curious.</h3>
+                        <p>Exploring new skills, trying different approaches, and getting better as I go.</p>
+                    </article>
+                    <article class="focus-card">
+                        <span class="focus-number">03 / SHARE</span>
+                        <h3>Keep it open.</h3>
+                        <p>Sharing the process, celebrating small wins, and making room for what’s next.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="history">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">How we got here</p>
+                        <h2>Our history.</h2>
+                    </div>
+                    <p>History from the <a class="text-link" href="https://github.com/Akshay2336/test/tree/dev" target="_blank" rel="noopener noreferrer">dev branch</a>.</p>
+                </div>
+                <div class="history-grid" aria-label="Project history">
+                    <article class="history-item">
+                        <span class="history-version">NOV 29, 2026</span>
+                        <h3><a href="https://github.com/Akshay2336/test/commit/f1d93d6d43e1e017a9a53ea4957922143afc385e" target="_blank" rel="noopener noreferrer">Initial commit</a></h3>
+                        <p>The first commit recorded in the repository.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="contact" id="contact">
+                <div>
+                    <p class="eyebrow">Thanks for stopping by</p>
+                    <h2>Let’s make something good.</h2>
+                </div>
+                <a class="button" href="#home">Back to the top <span aria-hidden="true">↑</span></a>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <a class="brand" href="#home">
+                <span class="brand-mark" aria-hidden="true">✳</span>
+                <span>dev studio</span>
+            </a>
+            <p>First version, with more to come.</p>
+        </footer>
+    </div>
+</body>
+</html>
